@@ -270,6 +270,13 @@ class Behaviours {
     
     private var _autoDispatch:Map<Behaviour, Null<Bool>>;
     private function performAutoDispatch(b:Behaviour, changed:Null<Bool>) {
+        // only a behaviour configured to dispatch has anything to wait for: queueing every behaviour set before the
+        // component was ready put each into an object map (and gave each an object id) for nothing
+        var autoDispatch = b.getConfigValue("autoDispatch", null);
+        if (autoDispatch == null) {
+            return;
+        }
+
         if (_component.isReady == false) {
             if (_autoDispatch == null) {
                 _autoDispatch = new Map<Behaviour, Null<Bool>>();
@@ -278,7 +285,6 @@ class Behaviours {
             return;
         }
 
-        var autoDispatch = b.getConfigValue("autoDispatch", null);
         if (autoDispatch != null) {
             var arr = autoDispatch.split(".");
             var eventName = arr.pop().toLowerCase();
