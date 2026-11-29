@@ -136,10 +136,11 @@ class ScrollViewLayout extends DefaultLayout {
         var hscroll = component.findComponent(HorizontalScroll, false);
         var vscroll = component.findComponent(VerticalScroll, false);
         var size:Size = super.calcAutoSize([hscroll, vscroll]);
-        if (hscroll != null && hscroll.hidden == false) {
+        // A scroll bar out of the layout (floating over the contents) takes no room, as in usableSize.
+        if (hscroll != null && hscroll.includeInLayout == true && hscroll.hidden == false) {
             size.height += hscroll.componentHeight;
         }
-        if (vscroll != null && vscroll.hidden == false) {
+        if (vscroll != null && vscroll.includeInLayout == true && vscroll.hidden == false) {
             size.width += vscroll.componentWidth;
         }
 
